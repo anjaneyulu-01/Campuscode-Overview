@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --page-bg: #05060f;
+  }
+  html.light {
+    --page-bg: #eef2f8;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+  }
+
+  body {
+    @apply bg-ink-950 text-slate-200 font-sans antialiased;
+    background-color: #05060f;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(34, 211, 238, 0.3);
+    color: #fff;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #05060f;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #22d3ee, #a855f7);
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10 rounded-2xl;
+    box-shadow: 0 8px 40px -12px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .glass-hover {
+    @apply transition-all duration-300;
+  }
+  .glass-hover:hover {
+    @apply border-cyan-400/40 bg-white/[0.06];
+    box-shadow: 0 0 50px -12px rgba(34, 211, 238, 0.35),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* Gradient text */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #67e8f9 0%, #a5b4fc 50%, #d8b4fe 100%);
+  }
+
+  .text-gradient-bright {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #22d3ee 0%, #818cf8 50%, #c084fc 100%);
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+      font-semibold text-ink-950 transition-all duration-300;
+    background-image: linear-gradient(135deg, #22d3ee, #a855f7);
+    box-shadow: 0 0 30px -6px rgba(34, 211, 238, 0.6);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 0 45px -4px rgba(168, 85, 247, 0.7);
+    transform: translateY(-2px);
+  }
+
+  .btn-ghost {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5
+      font-semibold text-white border border-white/15 bg-white/5 backdrop-blur-md
+      transition-all duration-300;
+  }
+  .btn-ghost:hover {
+    @apply border-cyan-400/50 bg-white/10;
+    transform: translateY(-2px);
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5
+      px-4 py-1.5 text-sm text-slate-300 backdrop-blur-md;
+  }
+
+  .section-label {
+    @apply inline-flex items-center gap-2 rounded-full border border-cyan-400/20 bg-cyan-400/5
+      px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300;
+  }
+
+  /* Divider line for flows */
+  .flow-line {
+    @apply w-px bg-gradient-to-b from-cyan-400/60 to-violet-500/60;
+  }
+
+  /* Background vignette (themed) */
+  .app-vignette {
+    background: radial-gradient(circle at center, transparent 30%, rgba(5, 6, 15, 0.85));
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bg-grid {
+    background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .mask-fade-b {
+    -webkit-mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 70%, transparent 100%);
+  }
+}
+
+/* ---------- Extra animations ---------- */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 200% center;
+  }
+  100% {
+    background-position: -200% center;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Light theme (html.light) ---------- */
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  background-color: #eef2f8;
+  color: #334155;
+}
+
+/* Background layers */
+.light .app-bg-base {
+  background-color: #eef2f8 !important;
+}
+.light .app-vignette {
+  background: radial-gradient(circle at center, transparent 40%, rgba(148, 163, 184, 0.25));
+}
+.light .bg-grid {
+  background-image: linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+/* Glass surfaces */
+.light .glass {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 8px 30px -14px rgba(15, 23, 42, 0.25),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+}
+.light .glass-hover:hover {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 40px -14px rgba(99, 102, 241, 0.3);
+}
+
+/* Text colors */
+.light .text-white {
+  color: #0f172a;
+}
+.light .text-slate-200 {
+  color: #1e293b;
+}
+.light .text-slate-300 {
+  color: #334155;
+}
+.light .text-slate-400 {
+  color: #475569;
+}
+.light .text-slate-500 {
+  color: #64748b;
+}
+.light .text-slate-600 {
+  color: #94a3b8;
+}
+
+/* Gradient text — darken for contrast on light bg */
+.light .text-gradient,
+.light .text-gradient-bright {
+  background-image: linear-gradient(135deg, #0891b2 0%, #4f46e5 50%, #9333ea 100%);
+}
+
+/* White overlay fills -> subtle dark tints */
+.light .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04);
+}
+.light .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.07);
+}
+.light .bg-white\/\[0\.02\] {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+.light .bg-white\/\[0\.04\] {
+  background-color: rgba(15, 23, 42, 0.03);
+}
+.light .bg-white\/\[0\.06\] {
+  background-color: rgba(15, 23, 42, 0.05);
+}
+
+/* White borders -> dark borders */
+.light .border-white\/5 {
+  border-color: rgba(15, 23, 42, 0.06);
+}
+.light .border-white\/10 {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+.light .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.14);
+}
+
+/* Ink (near-black) backgrounds -> light surfaces */
+.light .bg-ink-950,
+.light .bg-ink-900 {
+  background-color: #ffffff !important;
+}
+.light .bg-ink-950\/70 {
+  background-color: rgba(238, 242, 248, 0.8) !important;
+}
+.light .bg-ink-950\/60 {
+  background-color: rgba(238, 242, 248, 0.7) !important;
+}
+.light .bg-ink-950\/95 {
+  background-color: rgba(248, 250, 252, 0.97) !important;
+}
+.light .bg-ink-900\/90 {
+  background-color: rgba(255, 255, 255, 0.92) !important;
+}
+
+/* Component classes that bake in their own colors (need explicit light rules) */
+.light .btn-ghost {
+  color: #0f172a;
+  border-color: rgba(15, 23, 42, 0.12);
+  background: rgba(255, 255, 255, 0.7);
+}
+.light .btn-ghost:hover {
+  background: #ffffff;
+  border-color: rgba(8, 145, 178, 0.55);
+}
+.light .chip {
+  border-color: rgba(15, 23, 42, 0.1);
+  background: rgba(255, 255, 255, 0.7);
+  color: #334155;
+}
+.light .section-label {
+  border-color: rgba(8, 145, 178, 0.3);
+  background: rgba(8, 145, 178, 0.08);
+  color: #0e7490;
+}
+
+/* Accent text colors — light versions of the bright neon accents */
+.light .text-cyan-300,
+.light .text-cyan-400 {
+  color: #0891b2;
+}
+.light .text-emerald-300 {
+  color: #059669;
+}
+.light .text-violet-300 {
+  color: #7c3aed;
+}
+.light .text-rose-200,
+.light .text-rose-300 {
+  color: #e11d48;
+}
+.light .text-slate-700 {
+  color: #334155;
+}
+
+/* Soften the giant background orbs so the page stays clean & readable */
+.light .app-bg-base ~ div[class*='blur-'] {
+  opacity: 0.5;
+}
+
+/* ---------- Print / PDF friendly styling ---------- */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+  body {
+    background: #ffffff !important;
+    color: #0a0b1a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .glass,
+  .glass-hover {
+    background: #ffffff !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: #0a0b1a !important;
+  }
+  .text-gradient,
+  .text-gradient-bright {
+    -webkit-text-fill-color: #4f46e5 !important;
+    color: #4f46e5 !important;
+    background: none !important;
+  }
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .print-text-dark,
+  .print-text-dark * {
+    color: #0a0b1a !important;
+  }
+}
