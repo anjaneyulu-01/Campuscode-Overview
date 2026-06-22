@@ -306,14 +306,14 @@ export const PRICING = [
   },
   {
     name: 'PRO',
-    price: '₹119',
+    price: '₹199',
     period: '/month',
     features: ['All Practice', 'Projects', 'Standard AI'],
     highlight: true,
   },
   {
     name: 'PREMIUM',
-    price: '₹199',
+    price: '₹299',
     period: '/month',
     features: ['Everything', 'Advanced AI Interviews', 'Priority Features'],
     highlight: false,
